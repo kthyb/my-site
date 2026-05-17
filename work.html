@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Brooke</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .work-hero {
+      padding-top: 160px;
+      padding-bottom: 60px;
+      text-align: center;
+    }
+
+    .work-hero-heading {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .work-hero-heading em {
+      font-style: italic;
+      color: var(--bronze);
+    }
+
+    .work-hero-sub {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 1.0625rem;
+      max-width: 480px;
+      margin-inline: auto;
+    }
+
+    .work-filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 22px;
+      border: 1px solid var(--cream-mid);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+      font-family: var(--sans);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background-color: var(--ink);
+      color: var(--cream);
+    }
+
+    .all-work {
+      padding-top: 40px;
+    }
+
+    .all-work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--cream-mid);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .project-card-thumb {
+      aspect-ratio: 3 / 2;
+      position: relative;
+    }
+
+    .project-card:nth-child(1) .project-card-thumb { background: linear-gradient(135deg, #D4C5B0 0%, #A89070 100%); }
+    .project-card:nth-child(2) .project-card-thumb { background: linear-gradient(135deg, #C8D8CC 0%, #8FAF98 100%); }
+    .project-card:nth-child(3) .project-card-thumb { background: linear-gradient(135deg, #D4CBDE 0%, #9E8FAF 100%); }
+    .project-card:nth-child(4) .project-card-thumb { background: linear-gradient(135deg, #E3D4BB 0%, #B89870 100%); }
+    .project-card:nth-child(5) .project-card-thumb { background: linear-gradient(135deg, #D0DFE8 0%, #7FA4B8 100%); }
+    .project-card:nth-child(6) .project-card-thumb { background: linear-gradient(135deg, #EAD9C8 0%, #C4A07A 100%); }
+
+    .project-card-thumb-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.08em;
+    }
+
+    .project-card-body {
+      padding: 20px 24px 24px;
+    }
+
+    .project-card-tag {
+      font-size: 0.6875rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .project-card-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin-top: 6px;
+    }
+
+    .project-card-year {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .all-work-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .all-work-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Brooke.</a>
+    <ul class="nav-links">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- WORK HERO -->
+  <section class="work-hero container">
+    <p class="section-label">Portfolio</p>
+    <h1 class="work-hero-heading">
+      Selected <em>work</em>
+    </h1>
+    <p class="work-hero-sub">
+      A collection of projects across brand identity, UI design, editorial, and art direction.
+    </p>
+    <div class="work-filters">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Brand</button>
+      <button class="filter-btn">UI / Web</button>
+      <button class="filter-btn">Editorial</button>
+      <button class="filter-btn">Art Direction</button>
+    </div>
+  </section>
+
+  <!-- ALL WORK -->
+  <section class="all-work">
+    <div class="container">
+      <div class="all-work-grid">
+
+        <article class="project-card">
+          <div class="project-card-thumb">
+            <span class="project-card-thumb-label">Add image</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-tag">Brand Identity</p>
+            <h2 class="project-card-title">Lumière Studio</h2>
+            <p class="project-card-year">2025</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-thumb">
+            <span class="project-card-thumb-label">Add image</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-tag">UI / Web</p>
+            <h2 class="project-card-title">Evergreen App</h2>
+            <p class="project-card-year">2025</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-thumb">
+            <span class="project-card-thumb-label">Add image</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-tag">Editorial</p>
+            <h2 class="project-card-title">FORM Magazine</h2>
+            <p class="project-card-year">2024</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-thumb">
+            <span class="project-card-thumb-label">Add image</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-tag">Art Direction</p>
+            <h2 class="project-card-title">Soleil Campaign</h2>
+            <p class="project-card-year">2024</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-thumb">
+            <span class="project-card-thumb-label">Add image</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-tag">UI / Web</p>
+            <h2 class="project-card-title">Cove Finance</h2>
+            <p class="project-card-year">2023</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-thumb">
+            <span class="project-card-thumb-label">Add image</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-card-tag">Brand Identity</p>
+            <h2 class="project-card-title">Maison Doré</h2>
+            <p class="project-card-year">2023</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="contact" id="contact" style="padding-block: 80px;">
+    <div class="container contact-inner">
+      <p class="section-label">Start a project</p>
+      <h2 class="contact-heading">Let's make<br>something <em>great.</em></h2>
+      <p class="contact-sub">Looking for a designer to bring your vision to life? I'd love to hear about it.</p>
+      <a href="mailto:hello@brookedesigns.co" class="contact-email">hello@brookedesigns.co</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-logo">Brooke.</span>
+      <span class="footer-copy">&copy; 2026 Brooke — All rights reserved</span>
+    </div>
+  </footer>
+
+</body>
+</html>
