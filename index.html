@@ -5,6 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brooke — Designer</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* --- Weather Widget --- */
+    .weather-widget {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 50;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 190px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+
+    .weather-widget.weather-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .weather-emoji-wrap {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .weather-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .weather-temp {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .weather-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .weather-city {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .weather-widget {
+        bottom: 20px;
+        right: 16px;
+        padding: 14px 18px;
+        border-radius: 16px;
+      }
+      .weather-emoji-wrap { font-size: 1.6rem; }
+      .weather-temp { font-size: 1.25rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -205,6 +277,113 @@
       <span class="footer-copy">&copy; 2026 Brooke — All rights reserved</span>
     </div>
   </footer>
+
+  <!-- WEATHER WIDGET -->
+  <div class="weather-widget weather-visible" id="weather-widget" aria-label="Current weather" aria-live="polite">
+    <div class="weather-emoji-wrap" id="weather-emoji" aria-hidden="true">☁️</div>
+    <div class="weather-details">
+      <span class="weather-temp" id="weather-temp">--</span>
+      <span class="weather-label" id="weather-label">Getting your weather...</span>
+      <span class="weather-city" id="weather-city"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var emojiEl = document.getElementById('weather-emoji');
+      var tempEl = document.getElementById('weather-temp');
+      var labelEl = document.getElementById('weather-label');
+      var cityEl = document.getElementById('weather-city');
+      var widgetEl = document.getElementById('weather-widget');
+
+      function showFallbackMessage() {
+        emojiEl.textContent = '\uD83D\uDCCD';
+        tempEl.textContent  = '--';
+        labelEl.textContent = 'Enable location to see your weather';
+        cityEl.textContent  = '';
+        widgetEl.classList.add('weather-visible');
+      }
+
+      if (!navigator.geolocation) {
+        showFallbackMessage();
+        return;
+      }
+
+      function getWeatherInfo(code) {
+        if (code === 0)        return { emoji: '\u2600\uFE0F',  label: 'Clear' };
+        if (code === 1)        return { emoji: '\uD83C\uDF24\uFE0F', label: 'Mainly Clear' };
+        if (code === 2)        return { emoji: '\u26C5',  label: 'Partly Cloudy' };
+        if (code === 3)        return { emoji: '\u2601\uFE0F',  label: 'Overcast' };
+        if (code <= 48)        return { emoji: '\uD83C\uDF2B\uFE0F', label: 'Foggy' };
+        if (code <= 55)        return { emoji: '\uD83C\uDF26\uFE0F', label: 'Drizzle' };
+        if (code <= 65)        return { emoji: '\uD83C\uDF27\uFE0F', label: 'Rain' };
+        if (code <= 77)        return { emoji: '\u2744\uFE0F',  label: 'Snow' };
+        if (code <= 82)        return { emoji: '\uD83C\uDF27\uFE0F', label: 'Showers' };
+        if (code <= 86)        return { emoji: '\uD83C\uDF28\uFE0F', label: 'Snow Showers' };
+        return                        { emoji: '\u26C8\uFE0F',  label: 'Thunderstorm' };
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          var lat = pos.coords.latitude;
+          var lon = pos.coords.longitude;
+
+          Promise.all([
+            fetch(
+              'https://api.open-meteo.com/v1/forecast' +
+              '?latitude=' + lat +
+              '&longitude=' + lon +
+              '&current=temperature_2m,weather_code' +
+              '&temperature_unit=fahrenheit' +
+              '&timezone=auto'
+            ),
+            fetch(
+              'https://nominatim.openstreetmap.org/reverse' +
+              '?lat=' + lat +
+              '&lon=' + lon +
+              '&format=json'
+            )
+          ])
+          .then(function (responses) {
+            if (!responses[0].ok || !responses[1].ok) return;
+            return Promise.all([responses[0].json(), responses[1].json()]);
+          })
+          .then(function (data) {
+            if (!data) return;
+            var weather = data[0];
+            var geo     = data[1];
+
+            if (!weather || !weather.current || typeof weather.current.temperature_2m !== 'number') {
+              showFallbackMessage();
+              return;
+            }
+
+            var temp = Math.round(weather.current.temperature_2m);
+            var code = weather.current.weather_code;
+            if (typeof code !== 'number') {
+              code = weather.current.weathercode;
+            }
+            var info = getWeatherInfo(code);
+
+            var addr = geo.address || {};
+            var city = addr.city || addr.town || addr.village || addr.county || '';
+
+            emojiEl.textContent = info.emoji;
+            tempEl.textContent  = temp + '\u00B0F';
+            labelEl.textContent = info.label;
+            cityEl.textContent  = city;
+            widgetEl.classList.add('weather-visible');
+          })
+          .catch(function () {
+            showFallbackMessage();
+          });
+        },
+        function () {
+          showFallbackMessage();
+        }
+      );
+    }());
+  </script>
 
 </body>
 </html>
