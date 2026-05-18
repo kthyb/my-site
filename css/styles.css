@@ -644,3 +644,76 @@ footer {
 
   .hero-cta { flex-direction: column; align-items: flex-start; }
 }
+
+/* =========================================
+   Weather Widget
+   ========================================= */
+.weather-widget {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 50;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 190px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.weather-widget.weather-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.weather-emoji-wrap {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weather-temp {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.weather-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.weather-city {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin-top: 3px;
+}
+
+@media (max-width: 600px) {
+  .weather-widget {
+    bottom: 20px;
+    right: 16px;
+    padding: 14px 18px;
+    border-radius: 16px;
+  }
+  .weather-emoji-wrap { font-size: 1.6rem; }
+  .weather-temp { font-size: 1.25rem; }
+}
